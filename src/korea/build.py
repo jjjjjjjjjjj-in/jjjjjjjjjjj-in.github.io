@@ -86,9 +86,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 
 IMG = "/paradise-city/img/"
 KIMG = "/korea/img/"
-CARD_IMG = {"casino": IMG + "pegasus.jpg", "paradise": IMG + "hyatt-lobby.jpg", "food": KIMG + "food-gwangjang-liver.jpg"}
-HERO_IMG = {"casino": IMG + "trip-2611-pegasus.jpg", "food": KIMG + "food-gwangjang-table.jpg"}
-OG_IMG = {"food": "korea/og-food.jpg"}
+CARD_IMG = {"casino": IMG + "pegasus.jpg", "paradise": IMG + "hyatt-lobby.jpg", "food": KIMG + "food-gwangjang-liver.jpg", "trip2611": KIMG + "trip2611-coex.jpg"}
+HERO_IMG = {"casino": IMG + "trip-2611-pegasus.jpg", "food": KIMG + "food-gwangjang-table.jpg", "trip2611": KIMG + "trip2611-coex.jpg"}
+OG_IMG = {"food": "korea/og-food.jpg", "trip2611": "korea/og-trip2611.jpg"}
 # 手描き風のイラストアイコン（SVG）。色は塗り＋黒い線
 _S = 'fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
 SVG = {
@@ -108,7 +108,7 @@ SVG = {
 }
 ICON = {"official": "info", "exp": "person", "plan": "calendar", "tip": "bulb"}
 # 見出しの言葉で決めるアイコン（無ければ ICON）
-ICON_BY_H = [("ユッケ", "bowl"), ("生もの", "bowl"), ("ハイアット", "hotel"), ("パラダイス", "star"), ("知っておく", "book"), ("プラン", "calendar"), ("仁川", "plane"),
+ICON_BY_H = [("ユッケ", "bowl"), ("朝ごはん", "bowl"), ("ホルモン", "bowl"), ("クーポン", "bowl"), ("COEX", "city"), ("オリヤン", "star"), ("10回目", "calendar"), ("生もの", "bowl"), ("ハイアット", "hotel"), ("パラダイス", "star"), ("知っておく", "book"), ("プラン", "calendar"), ("仁川", "plane"),
              ("ソウル", "city"), ("釜山", "wave"), ("選ぶ", "compass"), ("のめり込", "buoy")]
 
 
