@@ -491,6 +491,8 @@ def build_scenes_page(slug, lang):
               "dateModified": g["updated"], "about": {"@type": "Movie", "name": title, "datePublished": tr["year"]}}
     html = head(slug, page_title, desc, lang, prefix, schema, t["site_fmt"].format(title=title))
     html = html.replace(f'<link rel="canonical" href="{BASE_URL}{slug}/{"en/" if lang == "en" else ""}">', f'<link rel="canonical" href="{BASE_URL}{path}">')
+    # くわしいあらすじは検索に出さない（アドセンス「有用性の低いコンテンツ」対策、2026-12-06 ジン決定。文章は消さない）
+    html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex,follow">', 1)
     html = (html.replace(f'href="{BASE_URL}{slug}/">', f'href="{BASE_URL}{slug}/story/">').replace(f'href="{BASE_URL}{slug}/en/">', f'href="{BASE_URL}{slug}/en/story/">'))
     return html + theme_css + f"""
 <nav class="crumb"><a href="{top}{t['folder_path']}">{e(t['folder'])}</a> ＞ <a href="../">{e(title)}</a> ＞ {e(t['s_story'])}<a class="lang-switch" href="{'../../story/' if lang == 'en' else '../en/story/'}">{e(t['other_lang'])}</a></nav>
@@ -535,7 +537,7 @@ def main():
     <xhtml:link rel="alternate" hreflang="ja" href="{BASE_URL}{slug}/"/><xhtml:link rel="alternate" hreflang="en" href="{BASE_URL}{slug}/en/"/></url>
 """ for p in ("", "en/")) + ("".join(f"""  <url><loc>{BASE_URL}{slug}/{p}</loc><lastmod>{g["updated"]}</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="{BASE_URL}{slug}/story/"/><xhtml:link rel="alternate" hreflang="en" href="{BASE_URL}{slug}/en/story/"/></url>
-""" for p in ("story/", "en/story/")) if g.get("scenes") else "") + "</urlset>\n")
+""" for p in ("story/", "en/story/")) if False else "") + "</urlset>\n")
     with open(os.path.join(SRC, "og.json"), "w", encoding="utf-8") as f:
         json.dump(og, f, ensure_ascii=False, indent=1)
     print("built:", ", ".join(FILM_GUIDES))
