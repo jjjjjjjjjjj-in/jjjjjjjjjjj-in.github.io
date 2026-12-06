@@ -16,18 +16,18 @@ SCENES = [
          "The film opens with Yelena Belova's voice-over: \"There is something wrong with me. An emptiness.\"\n"
          "In Kuala Lumpur, Malaysia, Yelena steps off the top of a skyscraper and parachutes down. She has been sent by CIA Director Valentina Allegra de Fontaine to destroy a lab belonging to the O.X.E. Group.\n"
          "Valentina used to run O.X.E. The lab was part of \"Project Sentry,\" an experiment to give a person immense power, and Valentina is wiping out the evidence. Yelena gets the job done, but feels no better."),
-        ("アレクセイとの再会",
-         "エレーナは、父親代わりのアレクセイ（レッド・ガーディアン）を訪ねる。アレクセイはヒーローの活動から離れ、リムジンの運転手として暮らしている。\n"
-         "エレーナは、姉のように慕ったナターシャが死んでから、ずっとむなしい気持ちが消えないことを打ち明ける。",
-         "Seeing Alexei again",
-         "Yelena visits her father figure Alexei (Red Guardian). He has stepped away from hero work and now makes a living as a limo driver.\n"
-         "She admits that ever since Natasha, the sister she loved, died, she hasn't been able to shake the feeling of emptiness."),
         ("追いつめられるヴァレンティーナ",
          "ワシントンでは、ヴァレンティーナがO.X.E.社でしてきたことについて、議会で問いただされている。ゲイリー議員たちは、彼女を辞めさせる手続き（弾劾）を進めようとしている。\n"
          "その議員の中に、国会議員になったバッキー・バーンズもいる。バッキーもヴァレンティーナを追っている。",
          "Valentina under pressure",
          "In Washington, Valentina is being grilled by Congress over what she did at O.X.E. Congressman Gary and others are pushing to impeach her.\n"
          "Among the lawmakers is Bucky Barnes, now a congressman, who is also after Valentina."),
+        ("アレクセイとの再会",
+         "エレーナは、父親代わりのアレクセイ（レッド・ガーディアン）を訪ねる。アレクセイはヒーローの活動から離れ、リムジンの運転手として暮らしている。\n"
+         "エレーナは、姉のように慕ったナターシャが死んでから、ずっとむなしい気持ちが消えないことを打ち明ける。",
+         "Seeing Alexei again",
+         "Yelena visits her father figure Alexei (Red Guardian). He has stepped away from hero work and now makes a living as a limo driver.\n"
+         "She admits that ever since Natasha, the sister she loved, died, she hasn't been able to shake the feeling of emptiness."),
         ("最後の仕事",
          "エレーナはヴァレンティーナに、裏の仕事ではなく、人前に出るヒーローの仕事がしたいと伝える。\n"
          "ヴァレンティーナは、次の仕事をやりとげたら考えると約束する。仕事は、砂漠にあるO.X.E.社の秘密の施設へ行き、そこを狙う工作員エイヴァ・スター（ゴースト）を始末すること。エレーナは引き受ける。",
