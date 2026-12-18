@@ -11,6 +11,12 @@ sys.path.insert(0, os.path.dirname(HERE))
 from episodes import CHANNEL, EPISODES as ALL_EPISODES  # noqa: E402
 # draft=True の話は、動画の公開前なのでページも一覧も作らない
 EPISODES = [ep for ep in ALL_EPISODES if not ep.get("draft")]
+
+
+def posted_label(ep):
+    # 2026-12-18 ジン: 「第N話」ではなく、何日に投稿した動画かで書く(TikTokのプロフィールには話数が出ないため)
+    y, m, d = ep["posted"].split("-")
+    return f"{y}年{int(m)}月{int(d)}日に投稿"
 from build import analytics_tag, BASE_URL  # noqa: E402  (src/build.py。__main__ で守られている)
 
 OUT = os.path.join(ROOT, "money")
@@ -84,25 +90,24 @@ def episode_page(ep):
     check_sec = f'<section><h2>{e(ep.get("checklist_title", "出す前のチェックリスト"))}</h2><ul class="check">{check}</ul></section>' if check else ""
     faq_sec = f'<section><h2>よくある質問</h2><dl class="faq">{faq}</dl></section>' if faq else ""
     src_note = ep.get("sources_note", "国税庁のページ")
-    video = (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{e(ep["youtube_id"])}" title="第{ep["no"]}話の動画" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>' if ep.get("youtube_id") else "")
-    body = f"""<header class="top"><div class="ch">{e(CHANNEL['name'])}｜第{ep['no']}話の解説</div>
+    # 2026-12-18 から YouTube には出さない(TikTokだけ)。YouTube の動画は非公開になるので、埋めこみはしない
+    body = f"""<header class="top"><div class="ch">{e(CHANNEL['name'])}｜{posted_label(ep)}の動画の解説</div>
 <h1>{e(ep['title'])}</h1><p>{e(ep['short'])}</p></header>
-{video}
 <section class="sum"><h2>まとめると</h2><ol>{summary}</ol></section>
 {secs}
 {check_sec}
 {faq_sec}
 <p class="note">このページは、お金のしくみを分かりやすく説明するためのもので、特定の商品や制度をすすめるものではありません。一人ひとりの状況で結果は変わります。くわしくは公式の窓口に確認してください。制度の内容は {e(ep['checked'])} に{e(src_note)}で確認しました。</p>
-<p><a class="btn" href="{e(CHANNEL['youtube'])}" target="_blank" rel="noopener">YouTube でほかの話を見る</a></p>"""
+<p><a class="btn" href="{e(CHANNEL['tiktok'])}" target="_blank" rel="noopener">TikTok でほかの動画を見る</a>　<a class="btn" href="./">解説ページの一覧</a></p>"""
     return page(ep["slug"] + ".html", f"{ep['title']}｜{CHANNEL['name']}", ep["short"], body)
 
 
 def index_page():
     items = "".join(
-        f'<li><a href="{e(ep["slug"])}.html"><span class="no">第{ep["no"]}話</span><br><strong>{e(ep["title"])}</strong><span class="d">{e(ep["short"])}</span></a></li>'
-        for ep in sorted(EPISODES, key=lambda x: x["no"]))
-    body = f"""<header class="top"><div class="ch">YouTube・TikTok のお金アニメ</div>
-<h1>{e(CHANNEL['name'])}</h1><p>ショート動画で話したお金のしくみを、1話ずつ、数字と出典つきでくわしく説明しています。</p></header>
+        f'<li><a href="{e(ep["slug"])}.html"><span class="no">{posted_label(ep)}</span><br><strong>{e(ep["title"])}</strong><span class="d">{e(ep["short"])}</span></a></li>'
+        for ep in sorted(EPISODES, key=lambda x: (x["posted"], x["no"]), reverse=True))
+    body = f"""<header class="top"><div class="ch">TikTok のお金アニメ</div>
+<h1>{e(CHANNEL['name'])}</h1><p>TikTok の動画で話したお金のしくみを、数字と出典つきでくわしく説明しています。新しい順に並んでいます。動画を投稿した日で探してください。</p></header>
 <section><h2>このページについて</h2><p>動画は1分ほどなので、細かい条件や数字は入りきりません。ここでは、動画の内容を国税庁などの公式の情報で確かめて、もう少しくわしく書いています。</p></section>
 <ul class="eps">{items}</ul>"""
     return page("", f"{CHANNEL['name']}｜お金のしくみ 解説ページ", "ショート動画で話したお金のしくみを、1話ずつ、数字と出典つきでくわしく説明しています。", body)
