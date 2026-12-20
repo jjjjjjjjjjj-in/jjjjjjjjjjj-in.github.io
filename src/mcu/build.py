@@ -257,6 +257,11 @@ def special_section(g, lang, t):
     en = lang == "en"
     cards = "".join(f'<div class="fg-card"><h3>{e(x[2] if en else x[0])}</h3><p>{e(x[3] if en else x[1])}</p></div>' for x in sp["items"])
     srcs = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a></li>' for n, u in sp["sources"])
+    if sp.get("fold"):  # 押して開く形（ドゥームズデイの考察など、まだ観ていない人が多い作品）
+        head_ = "Open the theories (full spoilers)" if en else "考察を開く（結末までのネタバレ）"
+        return (f'<section class="fg-sec" id="{sp["id"]}"><h2>{e(sp["title_en"] if en else sp["title"])}<span class="tag-warn">{e(t["spoil"])}</span></h2>\n'
+                f'  <p>{e(sp["lead_en"] if en else sp["lead"])}</p>\n  <details class="fg-spoiler"><summary>{e(head_)}</summary><div class="fg-cards">{cards}</div></details>\n'
+                f'  <p class="src-title">{"Sources" if en else "出典"}</p><ul class="src-list">{srcs}</ul>\n</section>\n\n')
     return (f'<section class="fg-sec" id="{sp["id"]}"><h2>{e(sp["title_en"] if en else sp["title"])}<span class="tag-warn">{e(t["spoil"])}</span></h2>\n'
             f'  <p>{e(sp["lead_en"] if en else sp["lead"])}</p>\n  <div class="fg-cards">{cards}</div>\n'
             f'  <p class="src-title">{"Sources" if en else "出典"}</p><ul class="src-list">{srcs}</ul>\n</section>\n\n')

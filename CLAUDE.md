@@ -94,6 +94,7 @@
 - [x] deadpool-and-wolverine（デッドプール＆ウルヴァリン）
 - [x] fantastic-four-first-steps（ファンタスティック4：ファースト・ステップ）
 - [x] thunderbolts（サンダーボルツ*）
+- [x] avengers-doomsday（アベンジャーズ／ドゥームズデイ。2026-12-21、公開直後に作成。考察の欄 special は `fold=True` で押して開く形にし、観る前の人にネタバレが見えないようにした。生死などの分かれる情報は src/mcu/scenes/avengers_doomsday.py の頭のメモを見る）
 - [x] iron-man（アイアンマン）
 - [x] age-of-ultron（アベンジャーズ／エイジ・オブ・ウルトロン）
 - [x] civil-war（シビル・ウォー／キャプテン・アメリカ）

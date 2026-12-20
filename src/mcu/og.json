@@ -1702,5 +1702,29 @@
    "soft": "#e4eef8"
   },
   "out": "amazing-spider-man-2/en/og.png"
+ },
+ {
+  "lang": "ja",
+  "title": "アベンジャーズ／ドゥームズデイ",
+  "year": "2026",
+  "theme": {
+   "main": "#1f5b3a",
+   "deep": "#07150d",
+   "accent": "#d9b64a",
+   "soft": "#e3efe7"
+  },
+  "out": "avengers-doomsday/og.png"
+ },
+ {
+  "lang": "en",
+  "title": "Avengers: Doomsday",
+  "year": "2026",
+  "theme": {
+   "main": "#1f5b3a",
+   "deep": "#07150d",
+   "accent": "#d9b64a",
+   "soft": "#e3efe7"
+  },
+  "out": "avengers-doomsday/en/og.png"
  }
 ]

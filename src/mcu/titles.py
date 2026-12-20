@@ -222,7 +222,7 @@ TITLES = {
     "amazing-spider-man-2": dict(title='アメイジング・スパイダーマン2', title_en='The Amazing Spider-Man 2', year='2014', era='別の宇宙', era_en='Alternate universe',
         post='エンドクレジットの途中の映像は、別の映画『X-MEN：フューチャー&パスト』のもの。',
         post_en='The mid-credits footage is from a different film, X-Men: Days of Future Past.'),
-    "avengers-doomsday": dict(title='アベンジャーズ／ドゥームズデイ', title_en='Avengers: Doomsday', year='2026', era='目的の作品', era_en='The goal',
-        post='',
-        post_en=''),
+    "avengers-doomsday": dict(title='アベンジャーズ／ドゥームズデイ', title_en='Avengers: Doomsday', year='2026', era='2028年ごろ（推定）', era_en='Around 2028 (estimate)',
+        post='ミッドクレジットで、プロフェッサーXを演じたパトリック・スチュワートへの追悼の言葉が流れる。INFINITY VISIONの上映だけ、最後に、恐竜に乗ったレッドハルクの群れの短い映像がある。',
+        post_en='Mid-credits: a tribute to Patrick Stewart, who played Professor X. Infinity Vision screenings only: a very short final clip of Red Hulks riding dinosaurs.'),
 }
