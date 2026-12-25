@@ -24,7 +24,7 @@ GA_MEASUREMENT_ID = "G-KDFL8GPPRZ"
 POLICY_UPDATED = "2026-11-08"
 ABOUT_UPDATED = "2026-11-06"
 OPERATOR_NAME = "もっちぃま運営"
-CONTACT_EMAIL = "mocchima.contac@gmail.com"
+CONTACT_EMAIL = "mocchima01@gmail.com"
 
 
 def analytics_tag(adsense=True):
