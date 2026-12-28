@@ -1,4 +1,5 @@
 # /kizu/ = 3Dアニメ「この傷、能力だった」のSNSのリンクをまとめたページ(2026-12-29。インスタのプロフィールに貼る用)
+# 曲と声の名前はここに書かない(12/29 ジン「別にここには貼らんでいい」)。英語版のチャンネルができたら、LINKS に1行足す(12/29 ジン)
 # 作り方: PYTHONUTF8=1 python src/kizu/build.py [絵のもとがあるフォルダ]  (フォルダを書いた時だけ、絵も作り直す)
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "..", "..", "kizu"); os.makedirs(OUT, exist_ok=True)
@@ -43,7 +44,7 @@ footer{{padding:30px 22px 0;text-align:center;font-size:12px;line-height:1.9;col
 <nav aria-label="見られる場所">
 {btn}
 </nav>
-<footer>曲: <a href="https://incompetech.com/">Pamgaea / Kevin MacLeod</a>(<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>)<br>声: VOICEVOX:四国めたん ほか<br><a href="https://mocchima.com/privacy.html">プライバシーポリシー</a></footer>
+<footer><a href="https://mocchima.com/privacy.html">プライバシーポリシー</a></footer>
 </main></body></html>
 '''
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n").write(html); print("できた", os.listdir(OUT))
