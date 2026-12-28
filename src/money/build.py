@@ -312,6 +312,9 @@ def main():
     for name, html in files.items():
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(html)
+    urls = "".join(f"<url><loc>{BASE_URL}money/{'' if n == 'index.html' else n}</loc></url>\n" for n in files)
+    with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:  # 検索に出すページの一覧
+        f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     print(f"built money: {len(files)} pages")
 
 

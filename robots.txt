@@ -2,3 +2,4 @@ User-agent: *
 Disallow: /*.pdf$
 Disallow: /*.md$
 Disallow: /src/
+Sitemap: https://mocchima.com/money/sitemap.xml
