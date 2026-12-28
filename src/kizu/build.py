@@ -22,8 +22,6 @@ html = f'''<!DOCTYPE html>
 <title>{T}|シュレディンガーの傷</title><meta name="description" content="{DESC}"><link rel="canonical" href="{URL}">
 <meta property="og:title" content="{T}"><meta property="og:description" content="{DESC}"><meta property="og:type" content="website"><meta property="og:url" content="{URL}"><meta property="og:image" content="{URL}og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.jpg"><link rel="apple-touch-icon" href="icon.jpg"><meta name="theme-color" content="#0b1846">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KDFL8GPPRZ"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-KDFL8GPPRZ');</script>
 <style>
 *{{box-sizing:border-box;margin:0}}
 body{{min-height:100svh;background:#0c1740;color:#fff;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;-webkit-text-size-adjust:100%}}
@@ -37,14 +35,12 @@ nav{{display:grid;gap:12px;padding:24px 22px 0}}
 .b{{display:flex;align-items:center;gap:16px;min-height:68px;padding:0 20px;border-radius:16px;background:#1b2a66;color:#fff;text-decoration:none;font-size:19px;font-weight:700}}
 .b svg{{width:34px;height:34px;flex:none}}.b span{{flex:1}}.b i{{width:10px;height:10px;border:solid #ffd23a;border-width:3px 3px 0 0;transform:rotate(45deg)}}
 .b:hover{{background:#26388a}}.b:active{{background:#30449e}}.b:focus-visible{{outline:3px solid #ffd23a;outline-offset:3px}}
-footer{{padding:30px 22px 0;text-align:center;font-size:12px;line-height:1.9;color:#a3addb}}footer a{{color:inherit}}
 </style></head><body><main>
 <img class="e" src="jin.jpg" width="1080" height="1080" alt="光る傷のある拳をつき出す、ジン">
 <div class="n"><h1>この<b>傷</b>、能力だった</h1><p>レベルは一生変わらない世界。<br>荷物持ちのジンだけ、受けた傷が能力になる。</p></div>
 <nav aria-label="見られる場所">
 {btn}
 </nav>
-<footer><a href="https://mocchima.com/privacy.html">プライバシーポリシー</a></footer>
 </main></body></html>
 '''
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n").write(html); print("できた", os.listdir(OUT))
