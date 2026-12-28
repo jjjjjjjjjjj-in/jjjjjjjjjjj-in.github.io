@@ -290,13 +290,13 @@ def about_html():
 {style}</head>
 <body>
 <div class="wrap">
-  <header><h1>運営者情報・お問い合わせ</h1><p>{SITE_NAME}（{BASE_URL} 以下の全サイト）</p></header>
+  <header><h1>運営者情報・お問い合わせ</h1><p>{SITE_NAME}</p></header>
   <article class="policy">
   <h2>運営者</h2>
   <p>{OPERATOR_NAME}（個人で運営しています）</p>
 
   <h2>このサイトについて</h2>
-  <p>マーベル映画の紹介や予習ガイド、旅行ガイドなどを掲載しています。マーベル関連のページは非公式のファンサイトで、Marvel Studios、The Walt Disney Company とは関係ありません。</p>
+  <p>個人で作ったガイドや解説のページを置いています。</p>
 
   <h2>広告について</h2>
   <p>当サイトは、アフィリエイト広告（Amazon アソシエイト、もしもアフィリエイト、Trip.com アフィリエイトなど）を利用しており、リンクから商品が購入されると、運営者が報酬を受け取ることがあります。Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。広告には「PR」と表示しています。</p>
@@ -335,7 +335,7 @@ def privacy_html():
 </head>
 <body>
 <div class="wrap">
-  <header><h1>プライバシーポリシー</h1><p>{SITE_NAME}（{BASE_URL} 以下の全サイト）</p></header>
+  <header><h1>プライバシーポリシー</h1><p>{SITE_NAME}</p></header>
   <article class="policy">
   <p>このページでは、当サイトでのアクセス解析と広告の仕組み、利用者の情報の扱いについて説明します。最終更新：{POLICY_UPDATED}</p>
 
@@ -377,7 +377,7 @@ def privacy_html():
   <p><strong>Data stored in your browser.</strong> Your checklist progress stays in your browser and is never sent to this site or anyone else.</p>
   </div>
   </article>
-  <footer><a href="./">トップページに戻る</a> / <a href="about.html">運営者情報・お問い合わせ</a></footer>
+  <footer><a href="about.html">運営者情報・お問い合わせ</a></footer>
 </div>
 </body>
 </html>
@@ -428,3 +428,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import runpy  # 検索に出さない形にする(src/kakusu.py)
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".", "kakusu.py"), run_name="__main__")

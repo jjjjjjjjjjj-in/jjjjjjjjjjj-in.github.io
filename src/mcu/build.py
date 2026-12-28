@@ -550,3 +550,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import runpy  # 検索に出さない形にする(src/kakusu.py)
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kakusu.py"), run_name="__main__")

@@ -1,3 +1,4 @@
 User-agent: *
-Allow: /
-Sitemap: https://mocchima.com/sitemap.xml
+Disallow: /*.pdf$
+Disallow: /*.md$
+Disallow: /src/

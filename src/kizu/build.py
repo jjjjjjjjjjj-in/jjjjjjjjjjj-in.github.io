@@ -44,3 +44,5 @@ nav{{display:grid;gap:12px;padding:24px 22px 0}}
 </main></body></html>
 '''
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n").write(html); print("できた", os.listdir(OUT))
+import runpy  # 検索に出さない形にする(src/kakusu.py)
+runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kakusu.py"), run_name="__main__")
