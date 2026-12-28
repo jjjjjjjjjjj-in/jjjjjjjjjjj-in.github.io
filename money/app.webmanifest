@@ -1,0 +1,22 @@
+{
+ "name": "お金のカラクリ研究所",
+ "short_name": "お金のカラクリ",
+ "id": "/money/",
+ "start_url": "/money/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#ffe600",
+ "theme_color": "#ffe600",
+ "icons": [
+  {
+   "src": "/money/img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/money/img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

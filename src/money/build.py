@@ -206,6 +206,8 @@ def page(path, title, desc, body):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}">
 <meta property="og:type" content="website"><meta property="og:image" content="{BASE_URL}money/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffe600"><link rel="icon" href="img/icon.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="/money/img/icon-180.png"><link rel="manifest" href="/money/app.webmanifest">
+<meta name="apple-mobile-web-app-title" content="お金のカラクリ"><meta name="application-name" content="お金のカラクリ">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@700;900&display=swap">{analytics_tag()}
 <style>{CSS}</style></head>
