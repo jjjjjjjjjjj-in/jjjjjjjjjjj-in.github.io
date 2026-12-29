@@ -1,5 +1,6 @@
 # お金のカラクリ研究所の解説ページ（mocchima.com/money/）を作る。
 # 使い方: PYTHONUTF8=1 python src/money/build.py
+import datetime
 import os
 import re
 import sys
@@ -12,7 +13,9 @@ sys.path.insert(0, os.path.dirname(HERE))
 from episodes import CHANNEL, EPISODES as ALL_EPISODES  # noqa: E402
 from cards import CARDS, CATS  # noqa: E402
 # draft=True の話は、動画の公開前なのでページも一覧も作らない
-EPISODES = [ep for ep in ALL_EPISODES if not ep.get("draft")]
+# posted が明日より先の話も作らない(予約した動画のページを先に書いておける。その日に build.py を動かして push すれば出る)
+TODAY = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
+EPISODES = [ep for ep in ALL_EPISODES if not ep.get("draft") and ep["posted"] <= TODAY]
 
 
 def posted_label(ep):
