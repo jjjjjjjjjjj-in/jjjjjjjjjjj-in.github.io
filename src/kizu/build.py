@@ -4,19 +4,22 @@
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "..", "..", "kizu"); os.makedirs(OUT, exist_ok=True)
 URL = "https://mocchima.com/kizu/"; T = "この傷、能力だった"; DESC = "レベルは一生変わらない世界。荷物持ちのジンだけ、受けた傷が能力になる。"
-LINKS = [
-    ("YouTube", "https://www.youtube.com/@schrodinger_no_kizu", '<rect x="2" y="5" width="20" height="14" rx="4" fill="#f03"/><path d="M10 9l5.2 3L10 15z" fill="#fff"/>'),
-    ("TikTok", "https://www.tiktok.com/@schrodinger_no_kizu", '<g fill="none" stroke-width="3" stroke-linecap="round"><path d="M12.4 3.6v11.6a3.6 3.6 0 1 1-3.6-3.6M12.4 3.6c.4 2.9 2.3 4.7 5 5" stroke="#25f4ee"/><path d="M14 4.8v11.6a3.6 3.6 0 1 1-3.6-3.6M14 4.8c.4 2.9 2.3 4.7 5 5" stroke="#fe2c55"/><path d="M13.2 4.2v11.6a3.6 3.6 0 1 1-3.6-3.6M13.2 4.2c.4 2.9 2.3 4.7 5 5" stroke="#fff"/></g>'),
-    ("Instagram", "https://www.instagram.com/schrodinger_no_kizu/", '<defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fdc468"/><stop offset=".5" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.6" fill="url(#g)"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.1" cy="6.9" r="1.25" fill="#fff"/>'),
+TT = "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
+LINKS = [  # 名前, リンク, アイコンの地の色, しるし(24×24)
+    ("YouTube", "https://www.youtube.com/@schrodinger_no_kizu", "#fff", '<path fill="#f03" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4l6.2 3.6z"/>'),
+    ("TikTok", "https://www.tiktok.com/@schrodinger_no_kizu", "#050507", f'<path fill="#25f4ee" transform="translate(-.8 -.6)" d="{TT}"/><path fill="#fe2c55" transform="translate(.8 .6)" d="{TT}"/><path fill="#fff" d="{TT}"/>'),
+    ("Instagram", "https://www.instagram.com/schrodinger_no_kizu/", "radial-gradient(circle at 28% 108%,#fdf497 0,#fdc246 12%,#fd5949 44%,#d6249f 62%,#285aeb 96%)", '<g fill="none" stroke="#fff" stroke-width="2"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6"/><circle cx="12" cy="12" r="4.9"/></g><circle cx="17.9" cy="6.1" r="1.4" fill="#fff"/>'),
 ]
 if len(sys.argv) > 1:
     from PIL import Image
     d = sys.argv[1]; m = Image.open(os.path.join(d, "横長_もと.png")).convert("RGB"); W, H = m.size; k = W / 2560
     y = Image.open(os.path.join(d, "横長_YouTube.jpg")).convert("RGB"); k2 = y.width / 2560
-    m.crop([int(v * k) for v in (330, 330, 1170, 1170)]).resize((1080, 1080), Image.LANCZOS).save(os.path.join(OUT, "jin.jpg"), quality=84)
+    m.crop([int(v * k) for v in (330, 0, 1170, 1440)]).resize((1260, 2160), Image.LANCZOS).save(os.path.join(OUT, "poster.jpg"), quality=82)
+    m.crop((int(1170 * k), 0, W, H)).resize((640, int(640 * H / (W - 1170 * k))), Image.LANCZOS).save(os.path.join(OUT, "sora.jpg"), quality=72)  # パソコンで見た時の、左右の空
     y.crop([int(v * k2) for v in (420, 330, 2100, 1212)]).resize((1200, 630), Image.LANCZOS).save(os.path.join(OUT, "og.jpg"), quality=86)
     Image.open(os.path.join(d, "アイコン_A.jpg")).convert("RGB").resize((180, 180), Image.LANCZOS).save(os.path.join(OUT, "icon.jpg"), quality=88)
-btn = "\n".join(f'<a class="b" href="{u}" rel="me"><svg viewBox="0 0 24 24" aria-hidden="true">{s}</svg><span>{n}</span><i aria-hidden="true"></i></a>' for n, u, s in LINKS)
+btn = "\n".join(f'<a href="{u}" rel="me"><b style="background:{c}"><svg viewBox="-1 -1 26 26" aria-hidden="true">{i}</svg></b>{n}</a>' for n, u, c, i in LINKS)
+HI = "".join(f'<i style="left:{(i * 37 + 9) % 100}%;width:{3 + i % 3 * 2}px;animation-duration:{5 + i % 5}s;animation-delay:-{i * 1.3:.1f}s"></i>' for i in range(16))  # のぼる火の粉
 html = f'''<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{T}|シュレディンガーの傷</title><meta name="description" content="{DESC}"><link rel="canonical" href="{URL}">
@@ -24,23 +27,30 @@ html = f'''<!DOCTYPE html>
 <link rel="icon" href="icon.jpg"><link rel="apple-touch-icon" href="icon.jpg"><meta name="theme-color" content="#0b1846">
 <style>
 *{{box-sizing:border-box;margin:0}}
-body{{min-height:100svh;background:#0c1740;color:#fff;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;-webkit-text-size-adjust:100%}}
-main{{max-width:480px;margin:0 auto;padding-bottom:max(28px,env(safe-area-inset-bottom))}}
-.e{{display:block;width:100%;height:auto;aspect-ratio:1/.76;object-fit:cover;object-position:50% 62%;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent)}}
-.n{{position:relative;margin-top:-50px;padding:0 22px;text-align:center}}
-h1{{font-size:clamp(30px,9.4vw,46px);font-weight:900;line-height:1.2;letter-spacing:.01em;text-shadow:0 2px 16px #0a1133,0 0 3px #0a1133}}
-h1 b{{color:#ffd23a}}
-.n p{{margin-top:12px;font-size:15px;line-height:1.8;color:#d6dbf5}}
-nav{{display:grid;gap:12px;padding:24px 22px 0}}
-.b{{display:flex;align-items:center;gap:16px;min-height:68px;padding:0 20px;border-radius:16px;background:#1b2a66;color:#fff;text-decoration:none;font-size:19px;font-weight:700}}
-.b svg{{width:34px;height:34px;flex:none}}.b span{{flex:1}}.b i{{width:10px;height:10px;border:solid #ffd23a;border-width:3px 3px 0 0;transform:rotate(45deg)}}
-.b:hover{{background:#26388a}}.b:active{{background:#30449e}}.b:focus-visible{{outline:3px solid #ffd23a;outline-offset:3px}}
+html{{background:#0c1740}}
+body{{min-height:100svh;display:grid;place-items:center;overflow-x:hidden;background:linear-gradient(#0b1a4ecc,#1c1c4ecc),url(sora.jpg) center/cover;color:#fff;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;-webkit-text-size-adjust:100%}}
+main{{position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:max(56svh,430px);height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;padding:max(5.5svh,env(safe-area-inset-top)) 20px max(4svh,env(safe-area-inset-bottom));text-align:center}}
+.e{{position:absolute;inset:-8% 0 auto;z-index:-2;width:100%;height:108%;object-fit:cover;object-position:50% 60%}}
+main::before{{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#081240b0,transparent 34%,transparent 66%,#0a0c2ee0)}}
+.h{{position:absolute;inset:0;z-index:-1}}
+.h i{{position:absolute;bottom:-12px;aspect-ratio:1;border-radius:50%;background:#ffd76a;animation:n linear infinite;opacity:0}}
+@keyframes n{{12%{{opacity:.95}}70%{{opacity:.7}}to{{transform:translate(26px,-86svh) scale(.3);opacity:0}}}}
+h1{{font-size:min(15.6vw,8.6svh,84px);font-weight:900;line-height:1.12;letter-spacing:-.01em;text-shadow:0 3px 0 #0a1133,0 6px 26px #060b2acc}}
+h1 b{{display:inline-block;font-size:1.42em;line-height:1;color:#ffd23a;vertical-align:-.06em;text-shadow:0 0 34px #ff9a1e,0 3px 0 #6b2c00}}
+p{{margin-bottom:2.4svh;font-size:clamp(14px,2svh,17px);font-weight:700;line-height:1.7;text-shadow:0 1px 8px #060b2a}}
+nav{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}}
+nav a{{display:grid;justify-items:center;gap:9px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;text-shadow:0 1px 6px #060b2a}}
+nav b{{display:grid;place-items:center;width:min(100%,88px);aspect-ratio:1;border-radius:26%;box-shadow:0 10px 24px #04061c99,inset 0 1px 0 #ffffff55;transition:transform .16s}}
+nav svg{{width:58%;height:58%;overflow:visible}}
+nav a:hover b{{transform:translateY(-5px)}}nav a:active b{{transform:scale(.93)}}nav a:focus-visible{{outline:3px solid #ffd23a;outline-offset:5px;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){{.h{{display:none}}nav b{{transition:none}}}}
 </style></head><body><main>
-<img class="e" src="jin.jpg" width="1080" height="1080" alt="光る傷のある拳をつき出す、ジン">
-<div class="n"><h1>この<b>傷</b>、能力だった</h1><p>レベルは一生変わらない世界。<br>荷物持ちのジンだけ、受けた傷が能力になる。</p></div>
+<img class="e" src="poster.jpg" width="1260" height="2160" alt="光る傷のある拳をつき出す、ジン"><div class="h" aria-hidden="true">{HI}</div>
+<h1>この<b>傷</b>、<br>能力だった</h1>
+<div><p>レベルは一生変わらない世界。<br>荷物持ちのジンだけ、受けた傷が能力になる。</p>
 <nav aria-label="見られる場所">
 {btn}
-</nav>
+</nav></div>
 </main></body></html>
 '''
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n").write(html); print("できた", os.listdir(OUT))
