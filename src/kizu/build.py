@@ -1,7 +1,9 @@
 # /kizu/ = 3Dアニメ「この傷、能力だった」のSNSのリンクをまとめたページ(2026-12-29。インスタのプロフィールに貼る用)
 # 曲と声の名前はここに書かない(12/29 ジン「別にここには貼らんでいい」)。英語版のチャンネルができたら、LINKS に1行足す(12/29 ジン)
+# 12/30 ジン「掲示板みたいな感じ。長編上がったら長編上がりましたみたいに。スクロールしても画面出てくるように。他のキャラも」→ 下に お知らせ・全話・登場人物。中身は keijiban.json に書く
+#   お知らせを足す: oshirase の一番上に1つ足す(長編は "naga":1 を付けて、横長の絵 e を kizu/ に置くと大きく出る)/新しい話: wa の一番上に足して、1コマ目の絵を kizu/wa○.jpg に置く
 # 作り方: PYTHONUTF8=1 python src/kizu/build.py [絵のもとがあるフォルダ]  (フォルダを書いた時だけ、絵も作り直す)
-import os, sys
+import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "..", "..", "kizu"); os.makedirs(OUT, exist_ok=True)
 URL = "https://mocchima.com/kizu/"; T = "この傷、能力だった"; DESC = "レベルは一生変わらない世界。荷物持ちのジンだけ、受けた傷が能力になる。"
 TT = "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
@@ -19,6 +21,14 @@ if len(sys.argv) > 1:
     y.crop([int(v * k2) for v in (420, 330, 2100, 1212)]).resize((1200, 630), Image.LANCZOS).save(os.path.join(OUT, "og.jpg"), quality=86)
     Image.open(os.path.join(d, "アイコン_A.jpg")).convert("RGB").resize((180, 180), Image.LANCZOS).save(os.path.join(OUT, "icon.jpg"), quality=88)
 btn = "\n".join(f'<a href="{u}" rel="me"><b style="background:{c}"><svg viewBox="-1 -1 26 26" aria-hidden="true">{i}</svg></b>{n}</a>' for n, u, c, i in LINKS)
+K = json.load(open(os.path.join(HERE, "keijiban.json"), encoding="utf-8"))
+def aru(f): assert os.path.exists(os.path.join(OUT, f)), "絵がない: " + f; return f
+def osh(o):
+    li = "".join(f'<a href="{u}">{n}で見る</a>' for n, u in o["link"])
+    return f'<article class="o{" naga" if o.get("naga") else ""}"><img src="{aru(o["e"])}" alt="" loading="lazy"><div><time>{o["hi"]}</time><h3>{o["ji"]}</h3><p>{o["bun"]}</p><div class="l">{li}</div></div></article>'
+OS = "\n".join(map(osh, K["oshirase"]))
+WA = "\n".join(f'<a href="{w["yt"]}"><img src="{aru("wa%d.jpg" % w["n"])}" width="270" height="480" alt="" loading="lazy"><b>第{w["n"]}話</b><span>{w["dai"]}</span></a>' for w in K["wa"])
+HT = "\n".join(f'<figure style="--c:{h["iro"]}"><img src="{aru("c_%s.jpg" % h["e"])}" width="480" height="720" alt="{h["na"]}" loading="lazy"><figcaption><h3>{h["na"]}</h3><p class="t"><b>{h["chikara"]}</b>{("<i>レベル " + h["lv"] + "</i>") if h["lv"] else ""}</p><p>{h["bun"]}</p></figcaption></figure>' for h in K["hito"])
 HI = "".join(f'<i style="left:{(i * 37 + 9) % 100}%;width:{3 + i % 3 * 2}px;animation-duration:{5 + i % 5}s;animation-delay:-{i * 1.3:.1f}s"></i>' for i in range(16))  # のぼる火の粉
 html = f'''<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -27,9 +37,9 @@ html = f'''<!DOCTYPE html>
 <link rel="icon" href="icon.jpg"><link rel="apple-touch-icon" href="icon.jpg"><meta name="theme-color" content="#0b1846">
 <style>
 *{{box-sizing:border-box;margin:0}}
-html{{background:#0c1740}}
-body{{min-height:100svh;display:grid;place-items:center;overflow-x:hidden;background:linear-gradient(#0b1a4ecc,#1c1c4ecc),url(sora.jpg) center/cover;color:#fff;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;-webkit-text-size-adjust:100%}}
-main{{position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:max(56svh,430px);height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;padding:max(5.5svh,env(safe-area-inset-top)) 20px max(4svh,env(safe-area-inset-bottom));text-align:center}}
+html{{background:#0a0c26;scroll-behavior:smooth}}
+body{{overflow-x:hidden;background:linear-gradient(#0b1a4ecc,#1c1c4ecc),url(sora.jpg) center/cover fixed;color:#fff;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;-webkit-text-size-adjust:100%}}
+main{{position:relative;margin:auto;isolation:isolate;overflow:hidden;width:100%;max-width:max(56svh,430px);height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;padding:max(5.5svh,env(safe-area-inset-top)) 20px max(5.4svh,env(safe-area-inset-bottom));text-align:center}}
 .e{{position:absolute;inset:-8% 0 auto;z-index:-2;width:100%;height:108%;object-fit:cover;object-position:50% 60%}}
 main::before{{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#081240b0,transparent 34%,transparent 66%,#0a0c2ee0)}}
 .h{{position:absolute;inset:0;z-index:-1}}
@@ -37,13 +47,31 @@ main::before{{content:"";position:absolute;inset:0;z-index:-1;background:linear-
 @keyframes n{{12%{{opacity:.95}}70%{{opacity:.7}}to{{transform:translate(26px,-86svh) scale(.3);opacity:0}}}}
 h1{{font-size:min(15.6vw,8.6svh,84px);font-weight:900;line-height:1.12;letter-spacing:-.01em;text-shadow:0 3px 0 #0a1133,0 6px 26px #060b2acc}}
 h1 b{{display:inline-block;font-size:1.42em;line-height:1;color:#ffd23a;vertical-align:-.06em;text-shadow:0 0 34px #ff9a1e,0 3px 0 #6b2c00}}
-p{{margin-bottom:2.4svh;font-size:clamp(14px,2svh,17px);font-weight:700;line-height:1.7;text-shadow:0 1px 8px #060b2a}}
+main p{{margin-bottom:2.2svh;font-size:clamp(13px,min(2svh,3.9vw),17px);font-weight:700;line-height:1.7;text-shadow:0 1px 8px #060b2a}}
 nav{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}}
 nav a{{display:grid;justify-items:center;gap:9px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;text-shadow:0 1px 6px #060b2a}}
 nav b{{display:grid;place-items:center;width:min(100%,88px);aspect-ratio:1;border-radius:26%;box-shadow:0 10px 24px #04061c99,inset 0 1px 0 #ffffff55;transition:transform .16s}}
 nav svg{{width:58%;height:58%;overflow:visible}}
 nav a:hover b{{transform:translateY(-5px)}}nav a:active b{{transform:scale(.93)}}nav a:focus-visible{{outline:3px solid #ffd23a;outline-offset:5px;border-radius:18px}}
-@media(prefers-reduced-motion:reduce){{.h{{display:none}}nav b{{transition:none}}}}
+.d{{position:absolute;left:50%;bottom:1.1svh;width:44px;height:26px;margin-left:-22px;display:grid;place-items:center;color:#ffd23a;animation:d 1.6s ease-in-out infinite}}.d svg{{width:26px}}
+@keyframes d{{50%{{transform:translateY(5px)}}}}
+.s{{background:linear-gradient(#0a0c2e,#10143c 30%,#0a0c26);padding:44px 18px calc(56px + env(safe-area-inset-bottom))}}
+.s section{{max-width:860px;margin:0 auto 52px}}
+h2{{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:24px;font-weight:900;letter-spacing:.04em}}h2::before{{content:"";width:7px;height:26px;border-radius:2px;background:#ffd23a;transform:skewX(-14deg);box-shadow:0 0 14px #ff9a1e}}
+.o{{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;padding:14px;border-radius:18px;background:#1b2158;box-shadow:inset 0 0 0 1px #ffffff1f}}.o+.o{{margin-top:12px}}
+.o img{{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 12%;border-radius:11px;display:block}}
+.o time{{font-size:13px;font-weight:700;color:#ffd23a}}.o h3{{margin:4px 0 6px;font-size:19px;line-height:1.35}}.o p{{font-size:14px;line-height:1.6;color:#d7dcff}}
+.l{{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}}.l a{{padding:10px 13px;border-radius:99px;background:#ffd23a;color:#1a1440;font-size:13px;font-weight:800;text-decoration:none}}
+.naga{{grid-template-columns:1fr}}.naga img{{aspect-ratio:16/9;object-position:50%}}.naga h3{{font-size:23px}}
+.w{{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -18px;padding:0 18px 8px;scrollbar-width:none}}.w::-webkit-scrollbar{{display:none}}
+.w a{{flex:0 0 132px;scroll-snap-align:center;color:#fff;text-decoration:none}}.w img{{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:8px}}.w b{{color:#ffd23a;font-size:13px;margin-right:7px}}.w span{{font-size:15px;font-weight:800}}
+.c{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:12px}}
+.c figure{{position:relative;margin:0;overflow:hidden;border-radius:16px;background:#0a0c26;border-bottom:4px solid var(--c)}}
+.c img{{display:block;width:100%;height:auto}}
+.c figcaption{{position:relative;margin-top:-64px;padding:34px 13px 15px;background:linear-gradient(transparent,#0a0c26 44px)}}
+.c h3{{font-size:21px;font-weight:900;text-shadow:0 2px 8px #000}}.c p{{font-size:13px;line-height:1.6;color:#d7dcff}}.c .t{{display:flex;flex-wrap:wrap;gap:0 10px;margin:3px 0 5px}}.t b{{color:var(--c)}}.t i{{font-style:normal;font-weight:800;color:#fff}}
+.s nav{{max-width:360px;margin:auto}}.s a:focus-visible{{outline:3px solid #ffd23a;outline-offset:3px}}
+@media(prefers-reduced-motion:reduce){{.d{{animation:none}}.h{{display:none}}nav b{{transition:none}}}}
 </style></head><body><main>
 <img class="e" src="poster.jpg" width="1260" height="2160" alt="光る傷のある拳をつき出す、ジン"><div class="h" aria-hidden="true">{HI}</div>
 <h1>この<b>傷</b>、<br>能力だった</h1>
@@ -51,7 +79,22 @@ nav a:hover b{{transform:translateY(-5px)}}nav a:active b{{transform:scale(.93)}
 <nav aria-label="見られる場所">
 {btn}
 </nav></div>
-</main></body></html>
+<a class="d" href="#oshirase" aria-label="下へ"><svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l9 8 9-8"/></svg></a>
+</main>
+<div class="s">
+<section id="oshirase"><h2>お知らせ</h2>
+{OS}
+</section>
+<section><h2>全話</h2><div class="w">
+{WA}
+</div></section>
+<section><h2>登場人物</h2><div class="c">
+{HT}
+</div></section>
+<nav aria-label="見られる場所">
+{btn}
+</nav>
+</div></body></html>
 '''
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n").write(html); print("できた", os.listdir(OUT))
 import runpy  # 検索に出さない形にする(src/kakusu.py)
