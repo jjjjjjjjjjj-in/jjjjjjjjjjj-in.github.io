@@ -1,8 +1,10 @@
 {
  "oshirase": [
+  {"hi": "2026.12.31", "ji": "第6話「三秒」、公開！", "bun": "時間を3秒止める男、シラセ。", "e": "wa6.jpg", "link": [["YouTube", "https://youtube.com/shorts/5mfk8A5dJZY"], ["TikTok", "https://www.tiktok.com/@schrodinger_no_kizu/video/7725286428246019336"]]},
   {"hi": "2026.12.30", "ji": "第5話「増殖」、公開！", "bun": "殴るほど増えるスライム、1000匹。", "e": "wa5.jpg", "link": [["YouTube", "https://youtube.com/shorts/O5LPG26_kH4"], ["TikTok", "https://www.tiktok.com/@schrodinger_no_kizu/video/7724889680679865608"], ["Instagram", "https://www.instagram.com/schrodinger_no_kizu/reel/DhjdipiKa76/"]]}
  ],
  "wa": [
+  {"n": 6, "dai": "三秒", "yt": "https://youtube.com/shorts/5mfk8A5dJZY"},
   {"n": 5, "dai": "増殖", "yt": "https://youtube.com/shorts/O5LPG26_kH4"},
   {"n": 4, "dai": "重力", "yt": "https://youtube.com/shorts/wpDIdP7o-xw"},
   {"n": 3, "dai": "18対80", "yt": "https://youtube.com/shorts/YB-A6H0bm8w"},
@@ -10,13 +12,13 @@
   {"n": 1, "dai": "傷", "yt": "https://youtube.com/shorts/3eaMgTk4JmQ"}
  ],
  "hito": [
-  {"na": "ジン", "e": "jin", "iro": "#ffb52e", "chikara": "傷が能力になる", "lv": "1 → 45", "bun": "荷物持ち。倒すほど、レベルが上がる。"},
+  {"na": "ジン", "e": "jin", "iro": "#ffb52e", "chikara": "傷が能力になる", "lv": "1 → 55", "bun": "荷物持ち。倒すほど、レベルが上がる。"},
   {"na": "もも", "e": "momo", "iro": "#ff7fb4", "chikara": "回復", "lv": "20", "bun": "ジンの傷を、何度でも治す。"},
   {"na": "九条", "e": "kujo", "iro": "#a874ff", "chikara": "重力", "lv": "50", "bun": "隊のリーダー。ジンを置いて逃げた。"},
   {"na": "エンジ", "e": "enji", "iro": "#ff6a2a", "chikara": "炎", "lv": "35", "bun": "九条の仲間。敵を焼きつくす。"},
   {"na": "ゴウ", "e": "gou", "iro": "#e0a02c", "chikara": "怪力", "lv": "33", "bun": "九条の仲間。とにかく殴る。"},
   {"na": "モリ", "e": "mori", "iro": "#59c24e", "chikara": "植物", "lv": "30", "bun": "九条の仲間。草とツルをあやつる。"},
   {"na": "目盛さん", "e": "memori", "iro": "#35b6c4", "chikara": "測定所の人", "lv": "", "bun": "みんなのレベルをはかる。いつも笑顔。"},
-  {"na": "シラセ", "e": "shirase", "iro": "#d9e4ff", "chikara": "？？？", "lv": "150", "bun": "この国で、一番強い。"}
+  {"na": "シラセ", "e": "shirase", "iro": "#d9e4ff", "chikara": "時間を3秒止める", "lv": "150", "bun": "この国で、一番強い。"}
  ]
 }
