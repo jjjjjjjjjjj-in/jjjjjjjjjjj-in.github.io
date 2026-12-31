@@ -1,17 +1,17 @@
 {
  "_": "英語のページの中身。at を付けた物は、その時刻をすぎると自動で出る(予約の公開に合わせる)。お知らせは、出ている物のうち一番上の1つだけ見える",
  "oshirase": [
-  {"at": "2027-01-04T09:05:00+09:00", "hi": "Jan 4, 2027", "ji": "Ep. 5 “Multiply” is out!", "bun": "A thousand slimes. Every punch makes more.", "e": "en/we5.jpg", "link": [["YouTube", "https://youtube.com/shorts/RqTX1aCGcUc"]]},
-  {"at": "2027-01-03T09:05:00+09:00", "hi": "Jan 3, 2027", "ji": "Ep. 4 “Gravity” is out!", "bun": "He copies what he beats.", "e": "en/we4.jpg", "link": [["YouTube", "https://youtube.com/shorts/cjv9sAHUhsk"]]},
-  {"at": "2027-01-02T09:05:00+09:00", "hi": "Jan 2, 2027", "ji": "Ep. 3 “18 vs 80” is out!", "bun": "Level 18 against a Level 80 boss.", "e": "en/we3.jpg", "link": [["YouTube", "https://youtube.com/shorts/yHXZny2B-H8"]]},
-  {"at": "2027-01-01T09:05:00+09:00", "hi": "Jan 1, 2027", "ji": "Ep. 2 “1 vs 100” is out!", "bun": "One bag boy. A hundred monsters.", "e": "en/we2.jpg", "link": [["YouTube", "https://youtube.com/shorts/JlkkatYS3hU"]]},
+  {"at": "2027-01-01T12:05:00+09:00", "hi": "Jan 1, 2027", "ji": "Ep. 5 “Multiply” is out!", "bun": "A thousand slimes. Every punch makes more.", "e": "en/we5.jpg", "link": [["YouTube", "https://youtube.com/shorts/RqTX1aCGcUc"]]},
+  {"at": "2027-01-01T09:05:00+09:00", "hi": "Jan 1, 2027", "ji": "Ep. 4 “Gravity” is out!", "bun": "He copies what he beats.", "e": "en/we4.jpg", "link": [["YouTube", "https://youtube.com/shorts/cjv9sAHUhsk"]]},
+  {"hi": "Dec 31, 2026", "ji": "Ep. 3 “18 vs 80” is out!", "bun": "Level 18 against a Level 80 boss.", "e": "en/we3.jpg", "link": [["YouTube", "https://youtube.com/shorts/yHXZny2B-H8"]]},
+  {"hi": "Dec 31, 2026", "ji": "Ep. 2 “1 vs 100” is out!", "bun": "One bag boy. A hundred monsters.", "e": "en/we2.jpg", "link": [["YouTube", "https://youtube.com/shorts/JlkkatYS3hU"], ["Instagram", "https://www.instagram.com/schrodinger_no_kizu_en/reel/DhmllqDzMxs/"]]},
   {"hi": "Dec 31, 2026", "ji": "Ep. 1 “The Scar” is out!", "bun": "The English version starts here.", "e": "en/we1.jpg", "link": [["YouTube", "https://youtube.com/shorts/NtrTUCGG1YA"], ["Instagram", "https://www.instagram.com/schrodinger_no_kizu_en/reel/Dhmiqm8zr_D/"]]}
  ],
  "wa": [
-  {"at": "2027-01-04T09:05:00+09:00", "n": 5, "dai": "Multiply", "yt": "https://youtube.com/shorts/RqTX1aCGcUc"},
-  {"at": "2027-01-03T09:05:00+09:00", "n": 4, "dai": "Gravity", "yt": "https://youtube.com/shorts/cjv9sAHUhsk"},
-  {"at": "2027-01-02T09:05:00+09:00", "n": 3, "dai": "18 vs 80", "yt": "https://youtube.com/shorts/yHXZny2B-H8"},
-  {"at": "2027-01-01T09:05:00+09:00", "n": 2, "dai": "1 vs 100", "yt": "https://youtube.com/shorts/JlkkatYS3hU"},
+  {"at": "2027-01-01T12:05:00+09:00", "n": 5, "dai": "Multiply", "yt": "https://youtube.com/shorts/RqTX1aCGcUc"},
+  {"at": "2027-01-01T09:05:00+09:00", "n": 4, "dai": "Gravity", "yt": "https://youtube.com/shorts/cjv9sAHUhsk"},
+  {"n": 3, "dai": "18 vs 80", "yt": "https://youtube.com/shorts/yHXZny2B-H8"},
+  {"n": 2, "dai": "1 vs 100", "yt": "https://youtube.com/shorts/JlkkatYS3hU"},
   {"n": 1, "dai": "The Scar", "yt": "https://youtube.com/shorts/NtrTUCGG1YA"}
  ],
  "hito": [
