@@ -15,13 +15,13 @@
   {"n": 1, "dai": "The Scar", "yt": "https://youtube.com/shorts/NtrTUCGG1YA"}
  ],
  "hito": [
-  {"na": "Jin", "e": "jin", "iro": "#ffb52e", "chikara": "Scars become powers", "lv": "1 → ?", "bun": "A bag boy. The more enemies he beats, the higher his level climbs."},
-  {"na": "Momo", "e": "momo", "iro": "#ff7fb4", "chikara": "Healing", "lv": "20", "bun": "Heals Jin’s wounds, again and again."},
-  {"na": "Kujo", "e": "kujo", "iro": "#a874ff", "chikara": "Gravity", "lv": "50", "bun": "The team leader. He left Jin behind and ran."},
-  {"na": "Enji", "e": "enji", "iro": "#ff6a2a", "chikara": "Fire", "lv": "35", "bun": "On Kujo’s team. Burns everything down."},
-  {"na": "Gou", "e": "gou", "iro": "#e0a02c", "chikara": "Strength", "lv": "33", "bun": "On Kujo’s team. Just keeps punching."},
-  {"na": "Mori", "e": "mori", "iro": "#59c24e", "chikara": "Plants", "lv": "30", "bun": "On Kujo’s team. Controls grass and vines."},
-  {"na": "Memori", "e": "memori", "iro": "#35b6c4", "chikara": "Level checker", "lv": "", "bun": "Checks everyone’s level. Always smiling."},
-  {"na": "Shirase", "e": "shirase", "iro": "#d9e4ff", "chikara": "???", "lv": "150", "bun": "The strongest in the country."}
+  {"na": "Jin Hasumi", "e": "jin", "iro": "#ffb52e", "chikara": "Scars become powers", "lv": "1 → ?", "bun": "A 17-year-old bag boy. The more enemies he beats, the higher his level climbs."},
+  {"na": "Momo Kitamura", "e": "momo", "iro": "#ff7fb4", "chikara": "Healing", "lv": "20", "bun": "17. Jin’s classmate. Heals his wounds, again and again."},
+  {"na": "Rei Kujo", "e": "kujo", "iro": "#a874ff", "chikara": "Gravity", "lv": "50", "bun": "The team leader. He left Jin behind and ran."},
+  {"na": "Enji Hino", "e": "enji", "iro": "#ff6a2a", "chikara": "Fire", "lv": "35", "bun": "On Kujo’s team. Burns everything down."},
+  {"na": "Satoshi Gou", "e": "gou", "iro": "#e0a02c", "chikara": "Strength", "lv": "33", "bun": "On Kujo’s team. Just keeps punching."},
+  {"na": "Kaede Mori", "e": "mori", "iro": "#59c24e", "chikara": "Plants", "lv": "30", "bun": "On Kujo’s team. Controls grass and vines."},
+  {"na": "Hakari Memori", "e": "memori", "iro": "#35b6c4", "chikara": "Level checker", "lv": "", "bun": "Checks everyone’s level. Always smiling."},
+  {"na": "Toki Shirase", "e": "shirase", "iro": "#d9e4ff", "chikara": "???", "lv": "150", "bun": "The strongest in the country. Always smiling."}
  ]
 }

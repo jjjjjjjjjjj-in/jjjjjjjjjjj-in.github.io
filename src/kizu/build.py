@@ -29,7 +29,7 @@ EN = dict(lang="en", out="en/index.html", url=URL + "en/", t="This Scar Is My Po
     links=[("YouTube", "https://www.youtube.com/@schrodinger_no_kizu_en") + LINKS[0][2:], ("Instagram", "https://www.instagram.com/schrodinger_no_kizu_en/") + LINKS[2][2:]], kj="keijiban_en.json", wa="en/we%d.jpg",
     h1="This <b>Scar</b><br>Is My Power", lead="In this world, your level never changes.<br>Then one day, a scar gave Jin power.", alt="Jin thrusting out his fist with a glowing scar", navl="Where to watch", down="Scroll down",
     h=("News", "Episodes", "Characters"), miru="Watch on {}", ep="Ep. {}", lv="Level ", langl="Language",
-    css='body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}h1{font-size:min(13.6vw,7.8svh,76px)}main p{font-size:clamp(13px,min(2svh,4vw),17px)}nav{grid-template-columns:repeat(2,88px);justify-content:center;gap:34px}')
+    css='body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}h1{font-size:min(13.6vw,7.8svh,76px)}main p{font-size:clamp(13px,min(2svh,4vw),17px)}nav{grid-template-columns:repeat(2,88px);justify-content:center;gap:34px}main~* .c h3{font-size:min(4.6vw,20px)}')
 def aru(f): assert os.path.exists(os.path.join(OUT, f)), "絵がない: " + f; return f
 HI = "".join(f'<i style="left:{(i * 37 + 9) % 100}%;width:{3 + i % 3 * 2}px;animation-duration:{5 + i % 5}s;animation-delay:-{i * 1.3:.1f}s"></i>' for i in range(16))  # のぼる火の粉
 def at(x): return f' data-at="{x["at"]}" hidden' if x.get("at") else ""   # 予約の物は、その時刻まで見せない
@@ -41,7 +41,7 @@ def page(L):
         return f'<article class="o{" naga" if o.get("naga") else ""}"{at(o)}><img src="{p}{aru(o["e"])}" alt="" loading="lazy"><div><time>{o["hi"]}</time><h3>{o["ji"]}</h3><p>{o["bun"]}</p><div class="l">{li}</div></div></article>'
     OS = "\n".join(map(osh, K["oshirase"]))
     WA = "\n".join(f'<a href="{w["yt"]}"{at(w)}><img src="{p}{aru(L["wa"] % w["n"])}" width="270" height="480" alt="" loading="lazy"><b>{L["ep"].format(w["n"])}</b><span>{w["dai"]}</span></a>' for w in K["wa"])
-    HT = "\n".join(f'<figure style="--c:{h["iro"]}"><img src="{p}{aru("c_%s.jpg" % h["e"])}" width="480" height="720" alt="{h["na"]}" loading="lazy"><figcaption><h3>{h["na"]}</h3><p class="t"><b>{h["chikara"]}</b>{("<i>" + L["lv"] + h["lv"] + "</i>") if h["lv"] else ""}</p><p>{h["bun"]}</p></figcaption></figure>' for h in K["hito"])
+    HT = "\n".join(f'<figure style="--c:{h["iro"]}"><img src="{p}{aru("c_%s.jpg" % h["e"])}" width="480" height="720" alt="{h["na"]}" loading="lazy"><figcaption>{("<small>" + h["yomi"] + "</small>") if h.get("yomi") else ""}<h3>{h["na"]}</h3><p class="t"><b>{h["chikara"]}</b>{("<i>" + L["lv"] + h["lv"] + "</i>") if h["lv"] else ""}</p><p>{h["bun"]}</p></figcaption></figure>' for h in K["hito"])
     ja = L is JA
     GO = f'<div class="g" role="group" aria-label="{L["langl"]}">' + ('<b aria-current="page">日本語</b><a href="en/" lang="en" hreflang="en">English</a>' if ja else '<a href="../" lang="ja" hreflang="ja">日本語</a><b aria-current="page">English</b>') + '</div>'
     # 時刻が来た物だけ出す。お知らせは、出せる物の一番上の1つだけ
@@ -86,7 +86,7 @@ h2{{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:24px;f
 .c figure{{position:relative;margin:0;overflow:hidden;border-radius:16px;background:#0a0c26;border-bottom:4px solid var(--c)}}
 .c img{{display:block;width:100%;height:auto}}
 .c figcaption{{position:relative;margin-top:-64px;padding:34px 13px 15px;background:linear-gradient(transparent,#0a0c26 44px)}}
-.c h3{{font-size:21px;font-weight:900;text-shadow:0 2px 8px #000}}.c p{{font-size:13px;line-height:1.6;color:#d7dcff}}.c .t{{display:flex;flex-wrap:wrap;gap:0 10px;margin:3px 0 5px}}.t b{{color:var(--c)}}.t i{{font-style:normal;font-weight:800;color:#fff}}
+.c small{{display:block;font-size:11px;font-weight:700;color:#d7dcff;text-shadow:0 1px 6px #000}}.c h3{{font-size:21px;font-weight:900;text-shadow:0 2px 8px #000}}.c p{{font-size:13px;line-height:1.6;color:#d7dcff}}.c .t{{display:flex;flex-wrap:wrap;gap:0 10px;margin:3px 0 5px}}.t b{{color:var(--c)}}.t i{{font-style:normal;font-weight:800;color:#fff}}
 .s nav{{max-width:360px;margin:auto}}.s a:focus-visible{{outline:3px solid #ffd23a;outline-offset:3px}}
 @media(prefers-reduced-motion:reduce){{.d{{animation:none}}.h{{display:none}}nav b{{transition:none}}}}
 [hidden]{{display:none!important}}
