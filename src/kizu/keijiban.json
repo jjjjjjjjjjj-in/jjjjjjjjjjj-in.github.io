@@ -1,9 +1,11 @@
 {
  "oshirase": [
+  {"hi": "2027.1.2", "ji": "第7話「魔神」、公開！", "bun": "魔神ザシュガ、レベル85。", "e": "wa7.jpg", "link": [["YouTube", "https://youtube.com/shorts/FTfew6xbyKc"], ["TikTok", "https://www.tiktok.com/@schrodinger_no_kizu/video/7725979952742468882"]]},
   {"hi": "2026.12.31", "ji": "第6話「三秒」、公開！", "bun": "時間を3秒止める男、シラセ。", "e": "wa6.jpg", "link": [["YouTube", "https://youtube.com/shorts/5mfk8A5dJZY"], ["TikTok", "https://www.tiktok.com/@schrodinger_no_kizu/video/7725286428246019336"], ["Instagram", "https://www.instagram.com/schrodinger_no_kizu/reel/DhmTakzKJro/"]]},
   {"hi": "2026.12.30", "ji": "第5話「増殖」、公開！", "bun": "殴るほど増えるスライム、1000匹。", "e": "wa5.jpg", "link": [["YouTube", "https://youtube.com/shorts/O5LPG26_kH4"], ["TikTok", "https://www.tiktok.com/@schrodinger_no_kizu/video/7724889680679865608"], ["Instagram", "https://www.instagram.com/schrodinger_no_kizu/reel/DhjdipiKa76/"]]}
  ],
  "wa": [
+  {"n": 7, "dai": "魔神", "yt": "https://youtube.com/shorts/FTfew6xbyKc"},
   {"n": 6, "dai": "三秒", "yt": "https://youtube.com/shorts/5mfk8A5dJZY"},
   {"n": 5, "dai": "増殖", "yt": "https://youtube.com/shorts/O5LPG26_kH4"},
   {"n": 4, "dai": "重力", "yt": "https://youtube.com/shorts/wpDIdP7o-xw"},
@@ -12,7 +14,7 @@
   {"n": 1, "dai": "傷", "yt": "https://youtube.com/shorts/3eaMgTk4JmQ"}
  ],
  "hito": [
-  {"na": "荷見 ジン", "yomi": "はすみ ジン", "e": "jin", "iro": "#ffb52e", "chikara": "傷が能力になる", "lv": "1 → 55", "bun": "17歳の荷物持ち。倒すほど、レベルが上がる。"},
+  {"na": "荷見 ジン", "yomi": "はすみ ジン", "e": "jin", "iro": "#ffb52e", "chikara": "傷が能力になる", "lv": "1 → 60", "bun": "17歳の荷物持ち。倒すほど、レベルが上がる。"},
   {"na": "北村 もも", "yomi": "きたむら もも", "e": "momo", "iro": "#ff7fb4", "chikara": "回復", "lv": "20", "bun": "17歳。ジンと同じクラス。ジンの傷を、何度でも治す。"},
   {"na": "九条 レイ", "yomi": "くじょう レイ", "e": "kujo", "iro": "#a874ff", "chikara": "重力", "lv": "50", "bun": "隊のリーダー。ジンを置いて逃げた。"},
   {"na": "日野 エンジ", "yomi": "ひの エンジ", "e": "enji", "iro": "#ff6a2a", "chikara": "炎", "lv": "35", "bun": "九条の仲間。敵を焼きつくす。"},
